@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Fengxu Yang — Machine Learning, AI Agents &amp; Software</title>
+  <meta name="description" content="Fengxu Yang designs machine-learning models, builds AI agents and ships software. Creator of QUASAR, an open-source AI agent system, and LoopMOF, a looped-transformer generative model." />
+  <meta name="author" content="Fengxu Yang" />
+  <meta name="keywords" content="Fengxu Yang, machine learning, deep learning, generative models, transformers, diffusion models, AI agents, large language models, software engineering, Python, PyTorch, QUASAR, LoopMOF, Adelaide University" />
+  <meta name="theme-color" content="#0b0f1a" />
+
+  <link rel="canonical" href="https://fengxuyang.me/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fengxuyang.me/" />
+  <meta property="og:title" content="Fengxu Yang — Machine Learning, AI Agents &amp; Software" />
+  <meta property="og:description" content="I design ML models and build AI agents in materials science." />
+  <meta property="og:image" content="https://fengxuyang.me/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Fengxu Yang: I design ML models and build AI agents in materials science." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fengxu Yang — Machine Learning, AI Agents &amp; Software" />
+  <meta name="twitter:description" content="I design ML models and build AI agents in materials science." />
+  <meta name="twitter:image" content="https://fengxuyang.me/assets/og-image.jpg" />
+
+  <!-- Logo: Diamond Pixel Fx (all variants in assets/logo/) -->
+  <link rel="icon" href="assets/logo/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/logo/png/apple-touch-icon.png" />
+  <link rel="manifest" href="assets/logo/site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+
+  <!-- Apply the theme before paint to avoid a flash: dark by default, unless the visitor chose light -->
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      var t = "dark";
+      try { if (localStorage.getItem("theme") === "light") t = "light"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Fengxu Yang",
+    "url": "https://fengxuyang.me/",
+    "jobTitle": "Machine Learning Researcher & Engineer",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Adelaide University" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Adelaide", "addressRegion": "SA", "addressCountry": "AU" },
+    "email": "mailto:yangfengxu3@gmail.com",
+    "sameAs": [
+      "https://orcid.org/0009-0003-1074-9517",
+      "https://scholar.google.com/citations?user=lIfrHEUAAAAJ",
+      "https://github.com/fengxuyy",
+      "https://www.linkedin.com/in/fengxu-yang-8272a7237/"
+    ],
+    "knowsAbout": ["Machine learning", "Deep learning", "Generative models", "Transformers", "Diffusion models", "AI agents", "Large language models", "Software engineering", "Python", "PyTorch", "High-performance computing", "Computational chemistry", "Materials science"]
+  }
+  </script>
+</head>
+<body>
+  <!-- ================= SVG icon sprite ================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></g></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+      <symbol id="i-orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><circle cx="7.6" cy="6.9" r="1.15" fill="#fff"/><rect x="6.7" y="9" width="1.8" height="8.4" rx=".3" fill="#fff"/><path fill="#fff" fill-rule="evenodd" d="M10.6 9h3.4c2.9 0 4.8 1.9 4.8 4.2s-1.9 4.2-4.8 4.2h-3.4zm1.8 1.6v5.2h1.5c1.9 0 3-1.1 3-2.6s-1.1-2.6-3-2.6z"/></symbol>
+      <symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></symbol>
+      <symbol id="i-arrow-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0-6-6m6 6-6 6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></g></symbol>
+      <symbol id="i-quote" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 6h8M8 10h8M8 14h5M5 3h14a1 1 0 0 1 1 1v16l-4-3H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13v1M15 13v1M9.5 17h5"/><circle cx="12" cy="3.5" r="1"/></g></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="12" cy="10" r="1.6"/><path d="M7 7l3.6 2.2M17 7l-3.6 2.2M12 11.6v4.2"/></g></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-6"/></g></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></g></symbol>
+      <linearGradient id="g-accent" x1="0" y1="0" x2="1" y2="1">
+        <stop class="g-a" offset="0"/><stop class="g-b" offset="0.5"/><stop class="g-c" offset="1"/>
+      </linearGradient>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g></symbol>
+      <!-- QUASAR web-app icons (Lucide, as the app uses) -->
+      <symbol id="q-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></g></symbol>
+      <symbol id="q-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></g></symbol>
+      <symbol id="q-files" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M3 5a2 2 0 0 0 2 2h3"/><path d="M3 3v13a2 2 0 0 0 2 2h3"/></g></symbol>
+      <symbol id="q-term" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></g></symbol>
+      <symbol id="q-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+      <symbol id="q-spin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></g></symbol>
+      <symbol id="q-done" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></g></symbol>
+      <symbol id="q-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g></symbol>
+      <symbol id="q-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></g></symbol>
+      <symbol id="q-atom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/></g></symbol>
+      <symbol id="q-boxes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></g></symbol>
+      <symbol id="q-activity" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></g></symbol>
+      <symbol id="q-audio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></g></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="nav-brand" href="#top" aria-label="Fengxu Yang — Back to top">
+        <img class="nav-brand-mark" src="assets/logo/fx-app-icon.svg" alt="" width="32" height="32" />
+        <span class="nav-brand-name">Fengxu Yang</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <span class="nav-glider" aria-hidden="true"></span>
+        <a href="#about" id="nav-about"><span class="nav-roll"><span class="nav-label" data-label="About">About</span></span></a>
+        <a href="#projects" id="nav-projects"><span class="nav-roll"><span class="nav-label" data-label="Projects">Projects</span></span></a>
+        <a href="#experience" id="nav-experience"><span class="nav-roll"><span class="nav-label" data-label="Experience">Experience</span></span></a>
+        <a href="#publications" id="nav-publications"><span class="nav-roll"><span class="nav-label" data-label="Publications">Publications</span></span></a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle colour theme">
+          <svg class="icon-moon"><use href="#i-moon"/></svg>
+          <svg class="icon-sun"><use href="#i-sun"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span class="bars"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span>
+        </button>
+      </div>
+
+      <span class="nav-progress" id="scroll-progress" aria-hidden="true"></span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="hero-aurora" aria-hidden="true"><span></span><span></span></div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-name" id="hero-name"><span class="word">Fengxu</span> <span class="word">Yang</span></h1>
+
+          <p class="hero-tagline reveal reveal-delay-1">I design <em>ML models</em> and build <em>AI agents</em> in materials science.</p>
+
+          <div class="hero-cta reveal reveal-delay-3">
+            <a href="#projects" class="btn btn-primary" id="hero-projects-btn">
+              See my projects
+              <svg class="icon-arrow-r"><use href="#i-arrow-r"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-social reveal reveal-delay-3">
+            <a class="icon-btn" id="hero-linkedin" href="https://www.linkedin.com/in/fengxu-yang-8272a7237/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><svg class="brand-linkedin"><use href="#i-linkedin"/></svg></a>
+            <a class="icon-btn" id="hero-orcid" href="https://orcid.org/0009-0003-1074-9517" target="_blank" rel="noopener" aria-label="ORCID profile" title="ORCID"><svg style="color:#A6CE39"><use href="#i-orcid"/></svg></a>
+            <a class="icon-btn" id="hero-scholar" href="https://scholar.google.com/citations?user=lIfrHEUAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar profile" title="Google Scholar"><svg style="color:#4285F4"><use href="#i-scholar"/></svg></a>
+            <a class="icon-btn" id="hero-github" href="https://github.com/fengxuyy" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub"><svg><use href="#i-github"/></svg></a>
+            <button class="icon-btn copy-btn" id="hero-email" type="button" data-email="yangfengxu3@gmail.com" aria-label="Copy email address: yangfengxu3@gmail.com" title="Copy email"><svg class="icon-mail" aria-hidden="true"><use href="#i-mail"/></svg><svg class="icon-done" aria-hidden="true"><use href="#i-check"/></svg></button>
+            <span class="hero-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Adelaide, South Australia</span>
+          </div>
+        </div>
+
+        <figure class="hero-figure reveal reveal-delay-2" id="hero-figure">
+          <canvas id="hero-canvas" role="img" aria-label="Animation: a glossy, iridescent liquid form slowly folding in on itself"></canvas>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= About ================= -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker">About</span>
+          <h2 class="section-title" id="about-title">From research idea to <em>running system</em>.</h2>
+          <span class="section-num" aria-hidden="true">01</span>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-bio reveal">
+            <p class="about-lead">
+              Hi, I'm Fengxu. I work across the whole life of an AI system: <em>designing</em> the model,
+              <em>testing</em> it rigorously, and turning it into <em>software</em> people can actually use.
+            </p>
+            <p>
+              Right now I'm completing an MPhil at Adelaide University (computational chemistry, with
+              <a href="https://jackdevans.com" target="_blank" rel="noopener">Dr Jack D. Evans</a>), supported by an
+              Australian Research Council (ARC) grant-funded scholarship. Two projects show the range:
+              <a href="https://www.loopmof.com" target="_blank" rel="noopener"><strong>LoopMOF</strong></a>, a new generative architecture built around a looped transformer, and
+              <strong>QUASAR</strong>, an LLM agent system that plans, runs and analyses multi-step workflows on its own.
+            </p>
+            <p>
+              My background spans both sides, with a <strong>Bachelor of Science in Computer Science (AI) and Biochemistry</strong>
+              from the University of Adelaide. Science has been my proving ground so far, and I'm open to roles that
+              put these skills to work in research or industry.
+            </p>
+
+            <h3 class="mini-label">Interests</h3>
+            <div class="interests">
+              <span class="tag tag-accent">Deep learning</span>
+              <span class="tag tag-violet">Generative models</span>
+              <span class="tag tag-accent">LLM agents</span>
+              <span class="tag">Scientific ML</span>
+              <span class="tag">Research software</span>
+              <span class="tag">Materials discovery</span>
+            </div>
+          </div>
+
+          <!-- Focus areas: four shards of one tile (shapes are cut in main.js) -->
+          <div class="focus-grid" id="focus-grid">
+            <article class="card focus spot reveal reveal-delay-1">
+              <div class="focus-top">
+                <div class="focus-icon"><svg><use href="#i-network"/></svg></div>
+                <span class="focus-verb">Design</span>
+              </div>
+              <h3>Machine learning</h3>
+              <p>Build machine learning models end to end, from data and architecture to training, evaluation and deployment.</p>
+            </article>
+            <article class="card focus spot reveal reveal-delay-2">
+              <div class="focus-top">
+                <div class="focus-icon"><svg><use href="#i-bot"/></svg></div>
+                <span class="focus-verb">Automate</span>
+              </div>
+              <h3>AI agents</h3>
+              <p>Use AI agents to automate complex, multi-step work, turning a goal in plain English into a finished result.</p>
+            </article>
+            <article class="card focus spot reveal reveal-delay-1">
+              <div class="focus-top">
+                <div class="focus-icon"><svg><use href="#i-code"/></svg></div>
+                <span class="focus-verb">Ship</span>
+              </div>
+              <h3>Software engineering</h3>
+              <p>Design, build, test and deploy reliable software, from clean code and APIs to web apps and cloud infrastructure.</p>
+            </article>
+            <article class="card focus spot reveal reveal-delay-2">
+              <div class="focus-top">
+                <div class="focus-icon"><svg><use href="#i-chart"/></svg></div>
+                <span class="focus-verb">Measure</span>
+              </div>
+              <h3>Experiments &amp; data</h3>
+              <p>Design rigorous evaluations and build data pipelines that scale.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Projects ================= -->
+    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker">Projects</span>
+          <h2 class="section-title" id="projects-title">Things I've <em>built</em>.</h2>
+          <span class="section-num" aria-hidden="true">02</span>
+        </header>
+
+        <!-- LoopMOF -->
+        <article class="card project project-feature spot reveal" id="project-loopmof">
+          <div class="project-body">
+            <div class="project-head">
+              <h3 class="project-title">LoopMOF</h3>
+              <span class="status status-live"><span class="dot"></span>Live · Open source</span>
+            </div>
+            <p class="project-subtitle">A new generative AI architecture that builds porous crystals atom by atom.</p>
+            <p class="project-desc">
+              A two-stage generative model for metal–organic frameworks (MOFs). A transformer first writes each
+              framework's recipe, its composition and unit cell, as tokens. A diffusion model then places every atom
+              and decides the bonds between them, looping the same blocks four times per step so it can revise its
+              own bonds before it commits.
+            </p>
+
+            <ul class="project-features">
+              <li><svg><use href="#i-check"/></svg><span>Looped, weight-tied transformer denoiser</span></li>
+              <li><svg><use href="#i-check"/></svg><span>Diffuses atom positions and bonds together</span></li>
+              <li><svg><use href="#i-check"/></svg><span>Every generated structure relaxed and checked</span></li>
+              <li><svg><use href="#i-check"/></svg><span>Open-source code and database</span></li>
+            </ul>
+
+            <div class="project-stack" aria-label="Topics">
+              <span class="tag">crystal-structure-generation</span>
+              <span class="tag">diffusion-models</span>
+              <span class="tag">generative-models</span>
+              <span class="tag">machine-learning</span>
+              <span class="tag">material-discovery</span>
+              <span class="tag">metal-organic-frameworks</span>
+            </div>
+
+            <div class="project-actions">
+              <a class="btn btn-primary btn-sm" id="loopmof-site" href="https://www.loopmof.com" target="_blank" rel="noopener">
+                <svg><use href="#i-globe"/></svg>Explore
+              </a>
+              <a class="btn btn-sm" id="loopmof-github" href="https://github.com/fengxuyy/LoopMOF" target="_blank" rel="noopener">
+                <svg><use href="#i-github"/></svg>GitHub
+              </a>
+              <a class="btn btn-sm" id="loopmof-paper" href="https://arxiv.org/abs/2612.06822" target="_blank" rel="noopener">
+                <svg><use href="#i-file"/></svg>Paper
+              </a>
+            </div>
+          </div>
+
+          <div class="project-visual visual-loop" aria-hidden="true">
+            <div class="lm" id="lm-fig">
+              <div class="lm-step">
+                <span class="lm-label"><b>01</b>Write the recipe<em>stage 1 · causal transformer</em></span>
+                <div class="lm-tokens" id="lm-tokens">
+                  <div class="lm-row">
+                    <span class="lm-tok lm-tok--ctl">bos</span>
+                    <span class="lm-group"><span class="lm-chips"><span class="lm-pair"><span class="lm-tok lm-tok--el">Zn</span><span class="lm-tok">8</span></span><span class="lm-pair"><span class="lm-tok lm-tok--el">O</span><span class="lm-tok">26</span></span><span class="lm-pair"><span class="lm-tok lm-tok--el">C</span><span class="lm-tok">48</span></span><span class="lm-pair"><span class="lm-tok lm-tok--el">H</span><span class="lm-tok">24</span></span></span><i class="lm-lab">composition, metals first</i></span>
+                    <span class="lm-tok lm-tok--ctl">sep</span>
+                  </div>
+                  <div class="lm-row">
+                    <span class="lm-group"><span class="lm-chips"><span class="lm-tok lm-tok--cell">41.7<small>Å³</small></span></span><span class="lm-bins" style="--at: 0.783"></span><i class="lm-lab">volume / atom</i></span>
+                    <span class="lm-group"><span class="lm-chips"><span class="lm-tok lm-tok--cell">18.4</span><span class="lm-tok lm-tok--cell">18.4</span><span class="lm-tok lm-tok--cell">18.4</span></span><span class="lm-bins" style="--at: 0.605"></span><i class="lm-lab">a b c (Å)</i></span>
+                    <span class="lm-group"><span class="lm-chips"><span class="lm-tok lm-tok--cell">60°</span><span class="lm-tok lm-tok--cell">60°</span><span class="lm-tok lm-tok--cell">60°</span></span><span class="lm-bins" style="--at: 0.000"></span><i class="lm-lab">α β γ</i></span>
+                    <span class="lm-tok lm-tok--ctl">eos</span>
+                    <span class="lm-caret"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="lm-step">
+                <span class="lm-label"><b>02</b>Loop over the bond graph<em>stage 2 · one sampling step</em></span>
+                <svg class="lm-loop" viewBox="0 2 496 195"><defs><marker id="lp-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="lp-arr" d="M0 0 L8 4 L0 8 Z"/></marker><marker id="lp-arr-t" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="lp-arr-t" d="M0 0 L8 4 L0 8 Z"/></marker><marker id="lp-tip" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="lp-arr" d="M0 0 L8 4 L0 8 Z"/></marker></defs><g class="lp-legend"><line class="motif-hl" opacity="0.45" x1="6" y1="30" x2="18" y2="30"/><text x="24" y="33">changed</text><line class="motif-wrong" x1="6" y1="46" x2="18" y2="46"/><text x="24" y="49">wrong</text></g><path class="lp-flow" d="M 92 114 L 106 114" marker-end="url(#lp-arr)"/><path class="lp-flow lp-flow--bond" d="M 92 146 L 106 146" marker-end="url(#lp-arr-t)"/><path class="lp-flow" d="M 172 114 L 186 114" marker-end="url(#lp-arr)"/><path class="lp-flow lp-flow--bond" d="M 172 146 L 186 146" marker-end="url(#lp-arr-t)"/><path class="lp-flow" d="M 252 114 L 266 114" marker-end="url(#lp-arr)"/><path class="lp-flow lp-flow--bond" d="M 252 146 L 266 146" marker-end="url(#lp-arr-t)"/><path class="lp-flow" d="M 332 114 L 346 114" marker-end="url(#lp-arr)"/><path class="lp-flow lp-flow--bond" d="M 332 146 L 346 146" marker-end="url(#lp-arr-t)"/><path class="lp-flow" d="M 412 114 L 426 114" marker-end="url(#lp-arr)"/><path class="lp-flow lp-flow--bond" d="M 412 146 L 426 146" marker-end="url(#lp-arr-t)"/><g class="lp-frame lp-frame--ht"><rect class="lp-frame-r" x="4" y="88" width="88" height="78" rx="10"/><rect class="lp-glow" x="4" y="88" width="88" height="78" rx="10" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.05;0.14;1" dur="4.8s" begin="-0.25s" repeatCount="indefinite"/></rect><text class="lp-frame-t" x="48" y="99">head</text></g><g class="lp-cell"><rect x="10" y="104" width="76" height="20" rx="5"/><text x="48" y="117.5">token embed</text></g><g class="lp-cell lp-cell--bond"><rect x="10" y="136" width="76" height="20" rx="5"/><text x="48" y="149.5">pair embed</text></g><g class="lp-frame lp-frame--loop"><rect class="lp-frame-r" x="106" y="88" width="66" height="78" rx="10"/><rect class="lp-glow" x="106" y="88" width="66" height="78" rx="10" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.05;0.14;1" dur="4.8s" begin="0.82s" repeatCount="indefinite"/></rect><text class="lp-frame-t" x="139" y="99">loop 1</text></g><g class="lp-cell"><rect x="111" y="104" width="56" height="20" rx="5"/><text x="139" y="117.5">blocks ×4</text></g><g class="lp-cell lp-cell--bond"><rect x="111" y="136" width="56" height="20" rx="5"/><text x="139" y="149.5">pair block</text></g><path class="lp-x" d="M 139 126 L 139 134" marker-start="url(#lp-tip)" marker-end="url(#lp-tip)"/><g class="lp-frame lp-frame--loop"><rect class="lp-frame-r" x="186" y="88" width="66" height="78" rx="10"/><rect class="lp-glow" x="186" y="88" width="66" height="78" rx="10" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.05;0.14;1" dur="4.8s" begin="1.75s" repeatCount="indefinite"/></rect><text class="lp-frame-t" x="219" y="99">loop 2</text></g><g class="lp-cell"><rect x="191" y="104" width="56" height="20" rx="5"/><text x="219" y="117.5">blocks ×4</text></g><g class="lp-cell lp-cell--bond"><rect x="191" y="136" width="56" height="20" rx="5"/><text x="219" y="149.5">pair block</text></g><path class="lp-x" d="M 219 126 L 219 134" marker-start="url(#lp-tip)" marker-end="url(#lp-tip)"/><g class="lp-frame lp-frame--loop"><rect class="lp-frame-r" x="266" y="88" width="66" height="78" rx="10"/><rect class="lp-glow" x="266" y="88" width="66" height="78" rx="10" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.05;0.14;1" dur="4.8s" begin="2.69s" repeatCount="indefinite"/></rect><text class="lp-frame-t" x="299" y="99">loop 3</text></g><g class="lp-cell"><rect x="271" y="104" width="56" height="20" rx="5"/><text x="299" y="117.5">blocks ×4</text></g><g class="lp-cell lp-cell--bond"><rect x="271" y="136" width="56" height="20" rx="5"/><text x="299" y="149.5">pair block</text></g><path class="lp-x" d="M 299 126 L 299 134" marker-start="url(#lp-tip)" marker-end="url(#lp-tip)"/><g class="lp-frame lp-frame--loop"><rect class="lp-frame-r" x="346" y="88" width="66" height="78" rx="10"/><rect class="lp-glow" x="346" y="88" width="66" height="78" rx="10" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.05;0.14;1" dur="4.8s" begin="3.63s" repeatCount="indefinite"/></rect><text class="lp-frame-t" x="379" y="99">loop 4</text></g><g class="lp-cell"><rect x="351" y="104" width="56" height="20" rx="5"/><text x="379" y="117.5">blocks ×4</text></g><g class="lp-cell lp-cell--bond"><rect x="351" y="136" width="56" height="20" rx="5"/><text x="379" y="149.5">pair block</text></g><path class="lp-x" d="M 379 126 L 379 134" marker-start="url(#lp-tip)" marker-end="url(#lp-tip)"/><g class="lp-frame lp-frame--ht"><rect class="lp-frame-r" x="426" y="88" width="64" height="78" rx="10"/><rect class="lp-glow" x="426" y="88" width="64" height="78" rx="10" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.05;0.14;1" dur="4.8s" begin="4.55s" repeatCount="indefinite"/></rect><text class="lp-frame-t" x="458" y="99">tail</text></g><g class="lp-cell"><rect x="432" y="104" width="52" height="52" rx="5"/><text x="458" y="133">readout</text></g><path class="lp-read" d="M 155 88 L 155 70" marker-end="url(#lp-arr)"/><path class="lp-hand" d="M 170 40 C 183 40 183 74 195 87" marker-end="url(#lp-arr-t)"/><g class="motif" transform="translate(108 8)"><rect class="motif-tile" width="62" height="60" rx="10"/><line class="motif-hl" opacity="0.45" x1="37.1" y1="27" x2="43.9" y2="23.7"><animate attributeName="opacity" values="0.45;0.95;0.45;0.45" keyTimes="0;0.08;0.22;1" dur="4.8s" begin="0.82s" repeatCount="indefinite"/></line><line class="motif-hl" opacity="0.45" x1="43.9" y1="23.7" x2="50.7" y2="26.2"><animate attributeName="opacity" values="0.45;0.95;0.45;0.45" keyTimes="0;0.08;0.22;1" dur="4.8s" begin="0.82s" repeatCount="indefinite"/></line><line class="motif-bond" x1="37.1" y1="27" x2="36.7" y2="33.8"/><line class="motif-bond" x1="36.7" y1="33.8" x2="30.5" y2="36.8"/><line class="motif-bond" x1="30.5" y1="36.8" x2="24.9" y2="33"/><line class="motif-bond" x1="24.9" y1="33" x2="25.3" y2="26.2"/><line class="motif-bond" x1="31.5" y1="23.2" x2="37.1" y2="27"/><line class="motif-bond" x1="37.1" y1="27" x2="43.9" y2="23.7"/><line class="motif-bond" x1="24.9" y1="33" x2="18.1" y2="36.3"/><line class="motif-bond" x1="43.9" y1="23.7" x2="50.7" y2="26.2"/><line class="motif-bond" x1="43.9" y1="23.7" x2="46.1" y2="16.8"/><line class="motif-bond" x1="18.1" y1="36.3" x2="11.3" y2="33.8"/><line class="motif-bond" x1="50.7" y1="26.2" x2="54.2" y2="18.7"/><line class="motif-wrong" x1="15.9" y1="43.2" x2="11.3" y2="33.8"/><line class="motif-wrong" x1="36.7" y1="33.8" x2="50.7" y2="26.2"/><line class="motif-wrong" x1="30.5" y1="36.8" x2="25.3" y2="26.2"/><circle class="motif-atom motif-atom--c" cx="37.1" cy="27" r="2.1"/><circle class="motif-atom motif-atom--c" cx="36.7" cy="33.8" r="2.1"/><circle class="motif-atom motif-atom--c" cx="30.5" cy="36.8" r="2.1"/><circle class="motif-atom motif-atom--c" cx="24.9" cy="33" r="2.1"/><circle class="motif-atom motif-atom--c" cx="25.3" cy="26.2" r="2.1"/><circle class="motif-atom motif-atom--c" cx="31.5" cy="23.2" r="2.1"/><circle class="motif-atom motif-atom--c" cx="43.9" cy="23.7" r="2.1"/><circle class="motif-atom motif-atom--c" cx="18.1" cy="36.3" r="2.1"/><circle class="motif-atom motif-atom--o" cx="50.7" cy="26.2" r="2.5"/><circle class="motif-atom motif-atom--o" cx="46.1" cy="16.8" r="2.5"/><circle class="motif-atom motif-atom--o" cx="15.9" cy="43.2" r="2.5"/><circle class="motif-atom motif-atom--o" cx="11.3" cy="33.8" r="2.5"/><circle class="motif-atom motif-atom--m" cx="54.2" cy="18.7" r="3.6"/><circle class="motif-atom motif-atom--m" cx="7.8" cy="41.3" r="3.6"/></g><path class="lp-read" d="M 235 88 L 235 70" marker-end="url(#lp-arr)"/><path class="lp-hand" d="M 250 40 C 263 40 263 74 275 87" marker-end="url(#lp-arr-t)"/><g class="motif" transform="translate(188 8)"><rect class="motif-tile" width="62" height="60" rx="10"/><line class="motif-hl" opacity="0.45" x1="25.3" y1="26.2" x2="31.5" y2="23.2"><animate attributeName="opacity" values="0.45;0.95;0.45;0.45" keyTimes="0;0.08;0.22;1" dur="4.8s" begin="1.75s" repeatCount="indefinite"/></line><line class="motif-hl" opacity="0.45" x1="46.1" y1="16.8" x2="54.2" y2="18.7"><animate attributeName="opacity" values="0.45;0.95;0.45;0.45" keyTimes="0;0.08;0.22;1" dur="4.8s" begin="1.75s" repeatCount="indefinite"/></line><line class="motif-bond" x1="37.1" y1="27" x2="36.7" y2="33.8"/><line class="motif-bond" x1="36.7" y1="33.8" x2="30.5" y2="36.8"/><line class="motif-bond" x1="30.5" y1="36.8" x2="24.9" y2="33"/><line class="motif-bond" x1="24.9" y1="33" x2="25.3" y2="26.2"/><line class="motif-bond" x1="25.3" y1="26.2" x2="31.5" y2="23.2"/><line class="motif-bond" x1="31.5" y1="23.2" x2="37.1" y2="27"/><line class="motif-bond" x1="37.1" y1="27" x2="43.9" y2="23.7"/><line class="motif-bond" x1="24.9" y1="33" x2="18.1" y2="36.3"/><line class="motif-bond" x1="43.9" y1="23.7" x2="50.7" y2="26.2"/><line class="motif-bond" x1="43.9" y1="23.7" x2="46.1" y2="16.8"/><line class="motif-bond" x1="18.1" y1="36.3" x2="11.3" y2="33.8"/><line class="motif-bond" x1="50.7" y1="26.2" x2="54.2" y2="18.7"/><line class="motif-bond" x1="46.1" y1="16.8" x2="54.2" y2="18.7"/><line class="motif-wrong" x1="15.9" y1="43.2" x2="11.3" y2="33.8"/><line class="motif-wrong" x1="36.7" y1="33.8" x2="50.7" y2="26.2"/><circle class="motif-atom motif-atom--c" cx="37.1" cy="27" r="2.1"/><circle class="motif-atom motif-atom--c" cx="36.7" cy="33.8" r="2.1"/><circle class="motif-atom motif-atom--c" cx="30.5" cy="36.8" r="2.1"/><circle class="motif-atom motif-atom--c" cx="24.9" cy="33" r="2.1"/><circle class="motif-atom motif-atom--c" cx="25.3" cy="26.2" r="2.1"/><circle class="motif-atom motif-atom--c" cx="31.5" cy="23.2" r="2.1"/><circle class="motif-atom motif-atom--c" cx="43.9" cy="23.7" r="2.1"/><circle class="motif-atom motif-atom--c" cx="18.1" cy="36.3" r="2.1"/><circle class="motif-atom motif-atom--o" cx="50.7" cy="26.2" r="2.5"/><circle class="motif-atom motif-atom--o" cx="46.1" cy="16.8" r="2.5"/><circle class="motif-atom motif-atom--o" cx="15.9" cy="43.2" r="2.5"/><circle class="motif-atom motif-atom--o" cx="11.3" cy="33.8" r="2.5"/><circle class="motif-atom motif-atom--m" cx="54.2" cy="18.7" r="3.6"/><circle class="motif-atom motif-atom--m" cx="7.8" cy="41.3" r="3.6"/></g><path class="lp-read" d="M 315 88 L 315 70" marker-end="url(#lp-arr)"/><path class="lp-hand" d="M 330 40 C 343 40 343 74 355 87" marker-end="url(#lp-arr-t)"/><g class="motif" transform="translate(268 8)"><rect class="motif-tile" width="62" height="60" rx="10"/><line class="motif-hl" opacity="0.45" x1="18.1" y1="36.3" x2="15.9" y2="43.2"><animate attributeName="opacity" values="0.45;0.95;0.45;0.45" keyTimes="0;0.08;0.22;1" dur="4.8s" begin="2.69s" repeatCount="indefinite"/></line><line class="motif-bond" x1="37.1" y1="27" x2="36.7" y2="33.8"/><line class="motif-bond" x1="36.7" y1="33.8" x2="30.5" y2="36.8"/><line class="motif-bond" x1="30.5" y1="36.8" x2="24.9" y2="33"/><line class="motif-bond" x1="24.9" y1="33" x2="25.3" y2="26.2"/><line class="motif-bond" x1="25.3" y1="26.2" x2="31.5" y2="23.2"/><line class="motif-bond" x1="31.5" y1="23.2" x2="37.1" y2="27"/><line class="motif-bond" x1="37.1" y1="27" x2="43.9" y2="23.7"/><line class="motif-bond" x1="24.9" y1="33" x2="18.1" y2="36.3"/><line class="motif-bond" x1="43.9" y1="23.7" x2="50.7" y2="26.2"/><line class="motif-bond" x1="43.9" y1="23.7" x2="46.1" y2="16.8"/><line class="motif-bond" x1="18.1" y1="36.3" x2="15.9" y2="43.2"/><line class="motif-bond" x1="18.1" y1="36.3" x2="11.3" y2="33.8"/><line class="motif-bond" x1="50.7" y1="26.2" x2="54.2" y2="18.7"/><line class="motif-bond" x1="46.1" y1="16.8" x2="54.2" y2="18.7"/><line class="motif-wrong" x1="36.7" y1="33.8" x2="50.7" y2="26.2"/><circle class="motif-atom motif-atom--c" cx="37.1" cy="27" r="2.1"/><circle class="motif-atom motif-atom--c" cx="36.7" cy="33.8" r="2.1"/><circle class="motif-atom motif-atom--c" cx="30.5" cy="36.8" r="2.1"/><circle class="motif-atom motif-atom--c" cx="24.9" cy="33" r="2.1"/><circle class="motif-atom motif-atom--c" cx="25.3" cy="26.2" r="2.1"/><circle class="motif-atom motif-atom--c" cx="31.5" cy="23.2" r="2.1"/><circle class="motif-atom motif-atom--c" cx="43.9" cy="23.7" r="2.1"/><circle class="motif-atom motif-atom--c" cx="18.1" cy="36.3" r="2.1"/><circle class="motif-atom motif-atom--o" cx="50.7" cy="26.2" r="2.5"/><circle class="motif-atom motif-atom--o" cx="46.1" cy="16.8" r="2.5"/><circle class="motif-atom motif-atom--o" cx="15.9" cy="43.2" r="2.5"/><circle class="motif-atom motif-atom--o" cx="11.3" cy="33.8" r="2.5"/><circle class="motif-atom motif-atom--m" cx="54.2" cy="18.7" r="3.6"/><circle class="motif-atom motif-atom--m" cx="7.8" cy="41.3" r="3.6"/></g><path class="lp-read" d="M 395 88 L 395 70" marker-end="url(#lp-arr)"/><g class="motif" transform="translate(348 8)"><rect class="motif-tile" width="62" height="60" rx="10"/><line class="motif-hl" opacity="0.45" x1="15.9" y1="43.2" x2="7.8" y2="41.3"><animate attributeName="opacity" values="0.45;0.95;0.45;0.45" keyTimes="0;0.08;0.22;1" dur="4.8s" begin="3.63s" repeatCount="indefinite"/></line><line class="motif-hl" opacity="0.45" x1="11.3" y1="33.8" x2="7.8" y2="41.3"><animate attributeName="opacity" values="0.45;0.95;0.45;0.45" keyTimes="0;0.08;0.22;1" dur="4.8s" begin="3.63s" repeatCount="indefinite"/></line><line class="motif-bond" x1="37.1" y1="27" x2="36.7" y2="33.8"/><line class="motif-bond" x1="36.7" y1="33.8" x2="30.5" y2="36.8"/><line class="motif-bond" x1="30.5" y1="36.8" x2="24.9" y2="33"/><line class="motif-bond" x1="24.9" y1="33" x2="25.3" y2="26.2"/><line class="motif-bond" x1="25.3" y1="26.2" x2="31.5" y2="23.2"/><line class="motif-bond" x1="31.5" y1="23.2" x2="37.1" y2="27"/><line class="motif-bond" x1="37.1" y1="27" x2="43.9" y2="23.7"/><line class="motif-bond" x1="24.9" y1="33" x2="18.1" y2="36.3"/><line class="motif-bond" x1="43.9" y1="23.7" x2="50.7" y2="26.2"/><line class="motif-bond" x1="43.9" y1="23.7" x2="46.1" y2="16.8"/><line class="motif-bond" x1="18.1" y1="36.3" x2="15.9" y2="43.2"/><line class="motif-bond" x1="18.1" y1="36.3" x2="11.3" y2="33.8"/><line class="motif-bond" x1="50.7" y1="26.2" x2="54.2" y2="18.7"/><line class="motif-bond" x1="46.1" y1="16.8" x2="54.2" y2="18.7"/><line class="motif-bond" x1="15.9" y1="43.2" x2="7.8" y2="41.3"/><line class="motif-bond" x1="11.3" y1="33.8" x2="7.8" y2="41.3"/><circle class="motif-atom motif-atom--c" cx="37.1" cy="27" r="2.1"/><circle class="motif-atom motif-atom--c" cx="36.7" cy="33.8" r="2.1"/><circle class="motif-atom motif-atom--c" cx="30.5" cy="36.8" r="2.1"/><circle class="motif-atom motif-atom--c" cx="24.9" cy="33" r="2.1"/><circle class="motif-atom motif-atom--c" cx="25.3" cy="26.2" r="2.1"/><circle class="motif-atom motif-atom--c" cx="31.5" cy="23.2" r="2.1"/><circle class="motif-atom motif-atom--c" cx="43.9" cy="23.7" r="2.1"/><circle class="motif-atom motif-atom--c" cx="18.1" cy="36.3" r="2.1"/><circle class="motif-atom motif-atom--o" cx="50.7" cy="26.2" r="2.5"/><circle class="motif-atom motif-atom--o" cx="46.1" cy="16.8" r="2.5"/><circle class="motif-atom motif-atom--o" cx="15.9" cy="43.2" r="2.5"/><circle class="motif-atom motif-atom--o" cx="11.3" cy="33.8" r="2.5"/><circle class="motif-atom motif-atom--m" cx="54.2" cy="18.7" r="3.6"/><circle class="motif-atom motif-atom--m" cx="7.8" cy="41.3" r="3.6"/></g><path class="lp-brace" d="M 106 172 q 0 5 5 5 L 254 177 q 5 0 5 5 q 0 -5 5 -5 L 407 177 q 5 0 5 -5"/><text class="lp-note" x="259" y="193">same weights, run four times</text></svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- QUASAR -->
+        <article class="card project project-feature spot reveal" id="project-quasar">
+          <div class="project-body">
+            <div class="project-head">
+              <h3 class="project-title">QUASAR</h3>
+              <span class="status status-live"><span class="dot"></span>Live · Open source</span>
+            </div>
+            <p class="project-subtitle">Ask a research question in plain English. QUASAR plans the simulations, runs them and reports back.</p>
+            <p class="project-desc">
+              An autonomous LLM agent system that covers the full atomistic-simulation pipeline. It connects
+              large language models to nine specialist software packages, so a goal like “calculate the band gap
+              of silicon” becomes a planned, executed and analysed workflow.
+            </p>
+
+            <ul class="project-features">
+              <li><svg><use href="#i-check"/></svg><span>Three agents plan, run and verify each task</span></li>
+              <li><svg><use href="#i-check"/></svg><span>DFT, ML potentials, molecular dynamics &amp; Monte Carlo</span></li>
+              <li><svg><use href="#i-check"/></svg><span>Web app with a live run log and file workspace</span></li>
+              <li><svg><use href="#i-check"/></svg><span>Runs on Docker, Singularity (HPC) or locally</span></li>
+            </ul>
+
+            <div class="project-stack" aria-label="Integrated tools">
+              <span class="tag">Quantum ESPRESSO</span>
+              <span class="tag">ASE</span>
+              <span class="tag">MACE</span>
+              <span class="tag">pymatgen</span>
+              <span class="tag">LAMMPS</span>
+              <span class="tag">RASPA3</span>
+              <span class="tag">ORCA</span>
+              <span class="tag">xTB</span>
+              <span class="tag">RDKit</span>
+            </div>
+
+            <div class="project-actions">
+              <a class="btn btn-primary btn-sm" id="quasar-live" href="https://quasar.fengxuyang.me/" target="_blank" rel="noopener">
+                <svg><use href="#i-globe"/></svg>Explore
+              </a>
+              <a class="btn btn-sm" id="quasar-github" href="https://github.com/fengxuyy/QUASAR" target="_blank" rel="noopener">
+                <svg><use href="#i-github"/></svg>GitHub
+              </a>
+              <a class="btn btn-sm" id="quasar-paper" href="https://doi.org/10.1021/acs.jcim.6c00295" target="_blank" rel="noopener">
+                <svg><use href="#i-file"/></svg>Paper
+              </a>
+            </div>
+          </div>
+
+          <!-- A replay of a run in the QUASAR web app (layout and wording follow the real dashboard) -->
+          <div class="project-visual visual-quasar" aria-hidden="true">
+            <div class="qa" id="quasar-app">
+              <aside class="qa-rail">
+                <span class="qa-brand"><span><img src="assets/quasar/logo.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span><b>QUASAR</b></span>
+                <span class="qa-nav"><span class="on"><svg><use href="#q-home"/></svg></span><span><svg><use href="#q-history"/></svg></span><span><svg><use href="#q-files"/></svg></span><span><svg><use href="#q-term"/></svg></span><span><svg><use href="#q-settings"/></svg></span></span>
+                <span class="qa-status">
+                  <svg viewBox="0 0 26 26"><defs><linearGradient id="qa-ring-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><circle class="qa-ring-bg" cx="13" cy="13" r="11.75"/><circle class="qa-ring" id="qa-ring" cx="13" cy="13" r="11.75" pathLength="100"/></svg>
+                  <i class="qa-dot" id="qa-dot"></i>
+                </span>
+              </aside>
+              <div class="qa-main">
+                <div class="qa-welcome">
+                  <p class="qa-hello"><span>Start an autonomous <em>computation</em>.</span></p>
+                  <div class="qa-tpls">
+                    <span class="qa-tpl"><span class="qa-tpl-top"><i class="qa-tag em">Adsorption</i><svg><use href="#q-boxes"/></svg></span><b>CO₂ Adsorption in Mg-MOF-74</b></span>
+                    <span class="qa-tpl"><span class="qa-tpl-top"><i class="qa-tag in">DFT</i><svg><use href="#q-atom"/></svg></span><b>Multi-Stage DFT Relaxation</b></span>
+                    <span class="qa-tpl"><span class="qa-tpl-top"><i class="qa-tag cy">Molecular dynamics</i><svg><use href="#q-activity"/></svg></span><b>NPT Water Box Dynamics</b></span>
+                    <span class="qa-tpl"><span class="qa-tpl-top"><i class="qa-tag vi">Vibrations</i><svg><use href="#q-audio"/></svg></span><b>Vibrational IR Spectrum</b></span>
+                  </div>
+                </div>
+                <div class="qa-banner" id="qa-banner"><svg><use href="#q-history"/></svg><span>Run complete</span><b>View History</b></div>
+                <div class="qa-log">
+                  <div class="qa-band">
+                    <div class="qa-agent" data-agent="strategist">
+                      <span class="qa-face"><span><img src="assets/quasar/strategist.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span><i></i></span>
+                      <span class="qa-who"><b>Strategist</b><small>Planning</small></span>
+                    </div>
+                    <div class="qa-agent" data-agent="operator">
+                      <span class="qa-face"><span><img src="assets/quasar/operator.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span><i></i></span>
+                      <span class="qa-who"><b>Operator</b><small>Execution</small></span>
+                    </div>
+                    <div class="qa-agent" data-agent="evaluator">
+                      <span class="qa-face"><span><img src="assets/quasar/evaluator.png" alt="" width="96" height="96" loading="lazy" decoding="async"></span><i></i></span>
+                      <span class="qa-who"><b>Evaluator</b><small>Verification</small></span>
+                    </div>
+                  </div>
+                  <div class="qa-rows" id="qa-rows"></div>
+                </div>
+                <div class="qa-input" id="qa-input">
+                  <span class="qa-text" id="qa-text"></span>
+                  <span class="qa-ctx" id="qa-ctx">Ctx 4%</span>
+                  <span class="qa-btn"><svg class="qa-send"><use href="#q-send"/></svg><i class="qa-stop"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PETRONAS materials search -->
+        <article class="card project project-feature spot reveal" id="project-petronas">
+          <div class="project-body">
+            <div class="project-head">
+              <h3 class="project-title">Materials search</h3>
+              <span class="status status-industry">Industry · 2024</span>
+            </div>
+            <p class="project-subtitle">A search tool that helps PETRONAS researchers find the materials data they need.</p>
+            <p class="project-desc">
+              An internal GUI application I built during my research-assistant role at the University of Adelaide.
+              It brings the structured search, retrieval and exploration of materials data together in one place
+              for industrial research.
+            </p>
+
+            <ul class="project-features">
+              <li><svg><use href="#i-check"/></svg><span>Structured search over materials data</span></li>
+              <li><svg><use href="#i-check"/></svg><span>Retrieval &amp; exploration in one GUI</span></li>
+              <li><svg><use href="#i-check"/></svg><span>Designed for industrial research teams</span></li>
+              <li><svg><use href="#i-check"/></svg><span>Delivered to PETRONAS as an internal tool</span></li>
+            </ul>
+
+            <div class="project-stack" aria-label="Skills">
+              <span class="tag">GUI development</span>
+              <span class="tag">Search &amp; retrieval</span>
+              <span class="tag">Data exploration</span>
+              <span class="tag">Materials data</span>
+            </div>
+
+            <div class="project-actions">
+              <span class="btn btn-sm" aria-disabled="true" id="petronas-private"><svg><use href="#i-lock"/></svg>Internal tool · not public</span>
+            </div>
+          </div>
+
+          <div class="project-visual visual-app" aria-hidden="true">
+            <div class="app" id="search-app">
+              <div class="window-bar"><i></i><i></i><i></i><span>materials-search</span></div>
+              <div class="app-body">
+                <div class="search-bar">
+                  <svg><use href="#i-search"/></svg>
+                  <span class="search-q" id="search-q">elements: Ta, O</span><span class="caret"></span>
+                  <span class="search-count" id="search-count">4 results</span>
+                </div>
+                <div class="ptable" id="ptable"></div>
+                <div class="results">
+                  <div class="results-head"><span>Material</span><span>Contains</span><span>Match</span></div>
+                  <div class="result" data-el="Li"><span class="r-name">LiTaO<sub>3</sub></span><span class="r-els">Li · Ta · O</span><span class="r-bar" style="--w:0.96"></span></div>
+                  <div class="result" data-el="Na"><span class="r-name">NaTaO<sub>3</sub></span><span class="r-els">Na · Ta · O</span><span class="r-bar" style="--w:0.91"></span></div>
+                  <div class="result" data-el="K"><span class="r-name">KTaO<sub>3</sub></span><span class="r-els">K · Ta · O</span><span class="r-bar" style="--w:0.85"></span></div>
+                  <div class="result"><span class="r-name">Ta<sub>2</sub>O<sub>5</sub></span><span class="r-els">Ta · O</span><span class="r-bar" style="--w:0.78"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= Experience ================= -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker">Experience</span>
+          <h2 class="section-title" id="exp-title">Where I've <em>worked</em>.</h2>
+          <span class="section-num" aria-hidden="true">03</span>
+        </header>
+
+        <ol class="exp-list">
+          <li class="exp is-now reveal">
+            <div class="exp-when"><span class="exp-year">2025</span><span class="exp-range">Mar 2025 – Mar 2027*</span><span class="exp-note">*Expected finish</span></div>
+            <span class="exp-dot" aria-hidden="true"></span>
+            <div class="exp-main">
+              <h3 class="exp-role">MPhil Research Student</h3>
+              <p class="exp-org">Adelaide University · ARC grant-funded</p>
+              <p class="exp-desc">Building LoopMOF, a looped diffusion model that generates metal–organic frameworks atom by atom, and QUASAR, an autonomous LLM agent system for atomistic simulation.</p>
+            </div>
+          </li>
+          <li class="exp reveal">
+            <div class="exp-when"><span class="exp-year">2024</span><span class="exp-range">Jul 2024 – Dec 2024</span></div>
+            <span class="exp-dot" aria-hidden="true"></span>
+            <div class="exp-main">
+              <h3 class="exp-role">UI Developer</h3>
+              <p class="exp-org">The University of Adelaide · Industry project with PETRONAS</p>
+              <p class="exp-desc">Designed and built the GUI application for an industrial materials database, with structured search and interactive data visualisation.</p>
+            </div>
+          </li>
+          <li class="exp reveal">
+            <div class="exp-when"><span class="exp-year">2024</span><span class="exp-range">Jan 2024 – Mar 2024</span></div>
+            <span class="exp-dot" aria-hidden="true"></span>
+            <div class="exp-main">
+              <h3 class="exp-role">Research Assistant</h3>
+              <p class="exp-org">The University of Adelaide</p>
+              <p class="exp-desc">Conducted computational investigations of La-doped structures, examining the effects of La incorporation on structural and material properties using computational modelling.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="talks" aria-labelledby="talks-title">
+          <h3 class="talks-title reveal" id="talks-title">Talks</h3>
+          <div class="talk-grid">
+            <article class="card talk spot reveal">
+              <span class="talk-mark" aria-hidden="true">“</span>
+              <div>
+                <span class="talk-kind">Conference talk</span>
+                <p class="talk-name">QUASAR: Quantum Universal Autonomous System for Atomistic Simulation</p>
+              </div>
+              <a class="talk-event" href="https://ai4x.cc/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-mic"/></svg><span>AI4X 2026</span><svg class="talk-go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            </article>
+            <article class="card talk spot reveal reveal-delay-1">
+              <span class="talk-mark" aria-hidden="true">“</span>
+              <div>
+                <span class="talk-kind">Symposium talk</span>
+                <p class="talk-name">Advancing Materials Discovery with Autonomous and Generative AI</p>
+              </div>
+              <a class="talk-event" href="https://raci.org.au/events/event-description?CalendarEventKey=dbc84b1b-6d71-4f3a-9426-019273d5f6db" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-mic"/></svg><span>2026 SA Physical, Polymer &amp; Materials Chemistry Symposium</span><svg class="talk-go" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Publications ================= -->
+    <section class="section" id="publications" aria-labelledby="pubs-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-kicker">Publications</span>
+          <h2 class="section-title" id="pubs-title">Research, in <em>plain English</em>.</h2>
+          <span class="section-num" aria-hidden="true">04</span>
+        </header>
+
+        <div class="pub-toolbar reveal">
+          <div class="filters" role="group" aria-label="Filter publications">
+            <button class="filter-btn" id="filter-all" type="button" data-filter="all" aria-pressed="true">All<span class="filter-count">8</span></button>
+            <button class="filter-btn" id="filter-first" type="button" data-filter="first" aria-pressed="false">Lead author<span class="filter-count">4</span></button>
+            <button class="filter-btn" id="filter-journal" type="button" data-filter="journal" aria-pressed="false">Journal<span class="filter-count">5</span></button>
+            <button class="filter-btn" id="filter-preprint" type="button" data-filter="preprint" aria-pressed="false">Preprint<span class="filter-count">3</span></button>
+          </div>
+          <div class="pub-sources">
+            <a href="https://orcid.org/0009-0003-1074-9517" target="_blank" rel="noopener" id="pubs-orcid"><svg style="color:#A6CE39"><use href="#i-orcid"/></svg>ORCID</a>
+            <a href="https://scholar.google.com/citations?user=lIfrHEUAAAAJ" target="_blank" rel="noopener" id="pubs-scholar"><svg style="color:#4285F4"><use href="#i-scholar"/></svg>Scholar</a>
+          </div>
+        </div>
+
+        <ol class="pub-list" id="pub-list">
+          <!-- 1 -->
+          <li class="pub reveal" id="pub-1" data-cats="first preprint">
+            <div class="pub-year">2026<span class="pub-index">[8]</span></div>
+            <div class="pub-main">
+              <div class="pub-badges">
+                <span class="tag tag-warn">Preprint</span>
+                <span class="tag">Lead author</span>
+              </div>
+              <h3 class="pub-title"><a href="https://arxiv.org/abs/2612.06822" target="_blank" rel="noopener">LoopMOF: Looped Diffusion for All-Atom Generation of Metal-Organic Frameworks</a></h3>
+              <p class="pub-authors"><span class="me">F. Yang</span>, J. D. Evans</p>
+              <p class="pub-venue"><em>arXiv preprint</em> arXiv:2612.06822, 2026</p>
+              <div class="pub-links">
+                <a class="pub-link" href="https://arxiv.org/abs/2612.06822" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>arXiv</a>
+                <a class="pub-link" href="https://arxiv.org/pdf/2612.06822" target="_blank" rel="noopener"><svg><use href="#i-down"/></svg>PDF</a>
+                <a class="pub-link" href="https://github.com/fengxuyy/LoopMOF" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>Code</a>
+                <button class="pub-link cite-btn" type="button"><svg><use href="#i-quote"/></svg>Cite</button>
+              </div>
+            </div>
+          </li>
+
+          <!-- 2 -->
+          <li class="pub reveal" id="pub-2" data-cats="first preprint">
+            <div class="pub-year">2026<span class="pub-index">[7]</span></div>
+            <div class="pub-main">
+              <div class="pub-badges">
+                <span class="tag tag-warn">Preprint</span>
+                <span class="tag">Lead author</span>
+              </div>
+              <h3 class="pub-title"><a href="https://arxiv.org/abs/2610.21050" target="_blank" rel="noopener">Large Language Model-Assisted Systematic Study of Anomalous Adsorption Phenomena</a></h3>
+              <p class="pub-authors"><span class="me">F. Yang</span>, M. L. Schneider, W. Chen, J. D. Evans</p>
+              <p class="pub-venue"><em>arXiv preprint</em> arXiv:2610.21050, 2026</p>
+              <div class="pub-links">
+                <a class="pub-link" href="https://arxiv.org/abs/2610.21050" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>arXiv</a>
+                <a class="pub-link" href="https://arxiv.org/pdf/2610.21050" target="_blank" rel="noopener"><svg><use href="#i-down"/></svg>PDF</a>
+                <button class="pub-link cite-btn" type="button"><svg><use href="#i-quote"/></svg>Cite</button>
+              </div>
+            </div>
+          </li>
+
+          <!-- 3 -->
+          <li class="pub reveal" id="pub-3" data-cats="first journal">
+            <div class="pub-year">2026<span class="pub-index">[6]</span></div>
+            <div class="pub-main">
+              <div class="pub-badges">
+                <span class="tag tag-violet">Journal</span>
+                <span class="tag">Lead author</span>
+              </div>
+              <h3 class="pub-title"><a href="https://doi.org/10.1021/acs.jcim.6c00295" target="_blank" rel="noopener">QUASAR: A Universal Autonomous System for Atomistic Simulation and a Benchmark of Its Capabilities</a></h3>
+              <p class="pub-authors"><span class="me">F. Yang</span>, J. D. Evans</p>
+              <p class="pub-venue"><em>Journal of Chemical Information and Modeling</em>, 66(10), 5911–5918, 2026</p>
+              <div class="pub-links">
+                <a class="pub-link" href="https://doi.org/10.1021/acs.jcim.6c00295" target="_blank" rel="noopener"><svg><use href="#i-link"/></svg>DOI</a>
+                <a class="pub-link" href="https://arxiv.org/abs/2602.00185" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>arXiv</a>
+                <a class="pub-link" href="https://github.com/fengxuyy/QUASAR" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>Code</a>
+                <button class="pub-link cite-btn" type="button"><svg><use href="#i-quote"/></svg>Cite</button>
+              </div>
+            </div>
+          </li>
+
+          <!-- 4 -->
+          <li class="pub reveal" id="pub-4" data-cats="first journal">
+            <div class="pub-year">2026<span class="pub-index">[5]</span></div>
+            <div class="pub-main">
+              <div class="pub-badges">
+                <span class="tag tag-violet">Journal</span>
+                <span class="tag">Lead author</span>
+              </div>
+              <h3 class="pub-title"><a href="https://doi.org/10.1039/D5DD00499C" target="_blank" rel="noopener">Large Language Models in Materials Science and the Need for Open-Source Approaches</a></h3>
+              <p class="pub-authors"><span class="me">F. Yang</span>, W. Chen, J. D. Evans</p>
+              <p class="pub-venue"><em>Digital Discovery</em>, 5(5), 1981–1990, 2026</p>
+              <div class="pub-links">
+                <a class="pub-link" href="https://doi.org/10.1039/D5DD00499C" target="_blank" rel="noopener"><svg><use href="#i-link"/></svg>DOI</a>
+                <a class="pub-link" href="https://arxiv.org/abs/2511.10673" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>arXiv</a>
+                <button class="pub-link cite-btn" type="button"><svg><use href="#i-quote"/></svg>Cite</button>
+              </div>
+            </div>
+          </li>
+
+          <!-- 5 -->
+          <li class="pub reveal" id="pub-5" data-cats="preprint">
+            <div class="pub-year">2026<span class="pub-index">[4]</span></div>
+            <div class="pub-main">
+              <div class="pub-badges">
+                <span class="tag tag-warn">Preprint</span>
+              </div>
+              <h3 class="pub-title"><a href="https://arxiv.org/abs/2602.13725" target="_blank" rel="noopener">MLIP-MC: A Framework for Adsorption Simulations Using Machine-Learned Interatomic Potentials</a></h3>
+              <p class="pub-authors">C. W. Edwards, <span class="me">F. Yang</span>, K. Stracke, J. D. Evans</p>
+              <p class="pub-venue"><em>arXiv preprint</em> arXiv:2602.13725, 2026</p>
+              <div class="pub-links">
+                <a class="pub-link" href="https://arxiv.org/abs/2602.13725" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>arXiv</a>
+                <a class="pub-link" href="https://arxiv.org/pdf/2602.13725" target="_blank" rel="noopener"><svg><use href="#i-down"/></svg>PDF</a>
+                <button class="pub-link cite-btn" type="button"><svg><use href="#i-quote"/></svg>Cite</button>
+              </div>
+            </div>
+          </li>
+
+          <!-- 6 -->
+          <li class="pub reveal" id="pub-6" data-cats="journal">
+            <div class="pub-year">2026<span class="pub-index">[3]</span></div>
+            <div class="pub-main">
+              <div class="pub-badges">
+                <span class="tag tag-violet">Journal</span>
+              </div>
+              <h3 class="pub-title"><a href="https://doi.org/10.1002/adma.202521420" target="_blank" rel="noopener">Material Preparation Information File (MPIF): A Community-Driven Standard for Reporting MOF Syntheses</a></h3>
+              <p class="pub-authors">O. Cheung, S. Tokuda, D. Jędrzejowski, E. Ploetz, B. Baumgartner, M. Pander, <span class="me">F. Yang</span>, et al.</p>
+              <p class="pub-venue"><em>Advanced Materials</em>, 38(16), e21420, 2026</p>
+              <div class="pub-links">
+                <a class="pub-link" href="https://doi.org/10.1002/adma.202521420" target="_blank" rel="noopener"><svg><use href="#i-link"/></svg>DOI</a>
+                <a class="pub-link" href="https://doi.org/10.26434/chemrxiv-2025-bnh8p" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>ChemRxiv</a>
+                <button class="pub-link cite-btn" type="button"><svg><use href="#i-quote"/></svg>Cite</button>
+              </div>
+            </div>
+          </li>
+
+          <!-- 7 -->
+          <li class="pub reveal" id="pub-7" data-cats="journal">
+            <div class="pub-year">2026<span class="pub-index">[2]</span></div>
+            <div class="pub-main">
+              <div class="pub-badges">
+                <span class="tag tag-violet">Journal</span>
+              </div>
+              <h3 class="pub-title"><a href="https://doi.org/10.1021/acsami.6c03481" target="_blank" rel="noopener">Xenon/Krypton Separation on a Bromine Functionalized Benzimidazole-Linked Porous Covalent Organic Polymer</a></h3>
+              <p class="pub-authors">S. Haldar, K. M. Garcia Alvarez, C. Bachetzky, <span class="me">F. Yang</span>, A. H. Khan, Y. Hijikata, et al.</p>
+              <p class="pub-venue"><em>ACS Applied Materials &amp; Interfaces</em>, 18(17), 25557–25568, 2026</p>
+              <div class="pub-links">
+                <a class="pub-link" href="https://doi.org/10.1021/acsami.6c03481" target="_blank" rel="noopener"><svg><use href="#i-link"/></svg>DOI</a>
+                <button class="pub-link cite-btn" type="button"><svg><use href="#i-quote"/></svg>Cite</button>
+              </div>
+            </div>
+          </li>
+
+          <!-- 8 -->
+          <li class="pub reveal" id="pub-8" data-cats="journal">
+            <div class="pub-year">2025<span class="pub-index">[1]</span></div>
+            <div class="pub-main">
+              <div class="pub-badges">
+                <span class="tag tag-violet">Journal</span>
+              </div>
+              <h3 class="pub-title"><a href="https://doi.org/10.1021/acs.chemmater.4c03443" target="_blank" rel="noopener">La Doping ATaO<sub>3</sub> (A = Li, Na, K) to Improve Performance for Photocatalytic Pollutant Degradation</a></h3>
+              <p class="pub-authors">R. K. Matthews, H. T. L. Nguyen, <span class="me">F. Yang</span>, T. L. Pukala, J. D. Evans, C. J. Shearer</p>
+              <p class="pub-venue"><em>Chemistry of Materials</em>, 37(10), 3696–3708, 2025</p>
+              <div class="pub-links">
+                <a class="pub-link" href="https://doi.org/10.1021/acs.chemmater.4c03443" target="_blank" rel="noopener"><svg><use href="#i-link"/></svg>DOI</a>
+                <button class="pub-link cite-btn" type="button"><svg><use href="#i-quote"/></svg>Cite</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Fengxu Yang · Adelaide, Australia</span>
+    </div>
+  </footer>
+
+  <!-- Floating back-to-top button: appears once the hero is scrolled past -->
+  <a href="#top" class="to-top" id="to-top" aria-label="Back to top" title="Back to top"><svg aria-hidden="true"><use href="#i-up"/></svg></a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
